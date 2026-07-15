@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>"
+    />
+
+    <title>R Day</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        font-family: "Quicksand", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #5b86e5, #36d1dc);
+        overflow: hidden;
+      }
+
+      body.pink-theme {
+        background: rgba(202, 138, 194, 0.8);
+        background: linear-gradient(135deg,
+        #f6a5c0,
+        #ffd6e7);
+      }
+      
+
+      .hover-hint {
+        margin-top: 25px;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 600;
+        font-style: italic;
+        opacity: 0;
+        transform: translateY(10px);
+
+        transition: 0.6s ease;
+      }
+      .hover-hint.show {
+        opacity: 1;
+
+        transform: translateY(0);
+      }
+      .memory-page {
+        text-align: center;
+      }
+
+      h1 {
+        color: white;
+        font-size: 3.4rem;
+        margin-bottom: 10px;
+        font-family: "Allura";
+      }
+
+      p {
+        color: white;
+        margin-bottom: 40px;
+      }
+      .para {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.4rem;
+      }
+
+      .flip-card {
+        width: 750px;
+        height: 430px;
+
+        perspective: 1200px;
+        margin: auto;
+        pointer-events: none;
+      }
+
+      .flip-card-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transition: transform 0.8s ease;
+        transform-style: preserve-3d;
+      }
+
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-card-front,
+      .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 24px;
+        overflow: hidden;
+        backface-visibility: hidden;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      }
+
+      .flip-card-front img,
+      .flip-card-back img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .flip-card-back {
+        transform: rotateY(180deg);
+      }
+
+      .caption {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+
+        line-height: 1.5;
+      }
+
+      .highlight {
+        display: inline-block;
+        background: rgba(66, 69, 71, 0.8);
+        background: rgba(202, 138, 191, 0.8);
+
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.15rem;
+        font-style: italic;
+        line-height: 1.4;
+
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Reveal Animation */
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+      }
+
+      .show {
+        animation: fadeUp 0.8s ease forwards;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px) scale(0.98);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .continue-btn {
+        margin-top: 35px;
+        padding: 15px 40px;
+
+        border: none;
+        border-radius: 40px;
+
+        background: white;
+        color: #2864d6;
+
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+
+        opacity: 0;
+        transform: translateY(25px);
+
+        transition: 0.5s;
+
+        pointer-events: none;
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .continue-btn.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .continue-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: translateX(-50%) scale(1);
+        }
+
+        50% {
+          transform: translateX(-50%) scale(1.08);
+        }
+
+        100% {
+          transform: translateX(-50%) scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="memory-page">
+      <h1 id="title" class="reveal">Two epics on the same day</h1>
+
+      <p class="para reveal" id="subtitle">
+        That's a little too much greatness for one day
+      </p>
+
+      <div class="flip-card reveal" id="card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="Images/The Odyssey.jpg" alt="Picture 1" />
+
+            <div class="caption">
+              The world can have The Odyssey. I've already got the better event
+            </div>
+          </div>
+
+          <div class="flip-card-back">
+            <img src="Images/RD1.png" alt="Picture 2" />
+
+            <div class="caption">
+              <span class="highlight">
+                But if the birthday queen feels generous,<br />
+                perhaps she could help me witness the other epic too 🤣
+              </span>
+            </div>
+          </div>
+        </div>
+        <p class="hover-hint" id="hoverHint">
+          👀 Oii... try moving your mouse over the picture.
+        </p>
+      </div>
+
+      <button class="continue-btn" id="continueBtn" onclick="nextPage()">
+        Continue ➜
+      </button>
+    </div>
+
+    <script>
+      const body = document.body;
+      const flipCard = document.querySelector(".flip-card");
+
+      flipCard.addEventListener("mouseenter", () => {
+        body.classList.add("pink-theme");
+      });
+
+      flipCard.addEventListener("mouseleave", () => {
+        body.classList.remove("pink-theme");
+      });
+
+      // Sequential Reveal
+
+      setTimeout(() => {
+        document.getElementById("title").classList.add("show");
+      }, 300);
+
+      setTimeout(() => {
+        document.getElementById("subtitle").classList.add("show");
+      }, 1300);
+
+      setTimeout(() => {
+        const card = document.getElementById("card");
+        card.classList.add("show");
+        card.style.pointerEvents = "auto";
+      }, 2300);
+
+      const card = document.getElementById("card");
+      const btn = document.getElementById("continueBtn");
+      const hoverHint = document.getElementById("hoverHint");
+
+      let hovered = false;
+
+      const hintTimer = setTimeout(() => {
+        if (!hovered) {
+          hoverHint.classList.add("show");
+        }
+      }, 9000);
+
+      card.addEventListener("mouseenter", () => {
+        hovered = true;
+
+        clearTimeout(hintTimer);
+
+        hoverHint.style.display = "none";
+
+        btn.classList.add("show");
+      });
+
+      let shown = false;
+
+      card.addEventListener("mouseenter", () => {
+        if (!shown) {
+          shown = true;
+
+          setTimeout(() => {
+            btn.classList.add("show");
+          }, 500);
+        }
+      });
+
+      function nextPage() {
+        //alert("Heart Collection Approved 💖");
+
+        window.location.href = "page2.html";
+      }
+    </script>
+  </body>
+</html>
